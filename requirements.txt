@@ -1,0 +1,5 @@
+# Added on top of what Databricks serverless compute already provides (Spark, Delta, databricks-sdk)
+langgraph>=0.2.60,<2
+sqlglot>=26,<31
+pydantic>=2.7,<3
+pyyaml>=6

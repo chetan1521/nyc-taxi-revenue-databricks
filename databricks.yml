@@ -1,0 +1,43 @@
+# Databricks Asset Bundle: deploys the notebooks and a scheduled job.
+#   databricks bundle validate
+#   databricks bundle deploy
+#   databricks bundle run monthly_revenue
+bundle:
+  name: nyc-taxi-revenue
+
+variables:
+  catalog:
+    default: workspace
+  schema:
+    default: nyc_taxi
+  month:
+    default: "2024-01"
+  model:
+    description: Chat model serving endpoint, or mock
+    default: mock
+
+resources:
+  jobs:
+    monthly_revenue:
+      name: nyc-taxi-monthly-revenue
+      max_concurrent_runs: 1        # two runs of one month must not overlap
+      schedule:
+        quartz_cron_expression: "0 0 6 5 * ?"   # 06:00 on the 5th of each month
+        timezone_id: UTC
+        pause_status: PAUSED        # turn on once the month parameter is set per run
+      parameters:
+        - {name: catalog, default: "${var.catalog}"}
+        - {name: schema, default: "${var.schema}"}
+        - {name: month, default: "${var.month}"}
+        - {name: model, default: "${var.model}"}
+      tasks:                        # no cluster settings: these run on serverless compute
+        - task_key: load
+          notebook_task: {notebook_path: ./notebooks/01_setup.py}
+        - task_key: agents
+          depends_on: [{task_key: load}]
+          notebook_task: {notebook_path: ./notebooks/02_run_squad.py}
+
+targets:
+  dev:
+    mode: development
+    default: true

@@ -1,0 +1,18 @@
+# Every budget in one place. Exceeding any of them ends the run in a refusal.
+run:
+  max_build_attempts: 3        # builder <-> verifier repair loop
+  max_steps: 20
+  max_llm_calls: 15
+  max_tokens_total: 120000     # input + output, per run
+  max_wall_seconds: 1800       # serverless compute can take a while to warm up
+  max_invalid_output_reasks: 1 # per model call
+
+sql:
+  query_timeout_seconds: 300
+  max_rows_to_agent: 200       # rows of any result placed in a model's context
+  max_calls_per_agent: 40
+  max_output_rows: 5000        # the real output is at most 265 zones x 7 payment types
+
+llm:
+  temperature: 0.0
+  max_output_tokens: 4000   # reasoning models use part of this before answering

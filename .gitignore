@@ -1,0 +1,35 @@
+# secrets and local settings
+.env
+.env.*
+*.pem
+.databrickscfg
+.databricks/
+
+# data: downloaded from the public source, never committed
+*.parquet
+*.csv
+data/
+
+# local Spark leftovers
+spark-warehouse/
+metastore_db/
+derby.log
+artifacts/
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# editor and OS
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

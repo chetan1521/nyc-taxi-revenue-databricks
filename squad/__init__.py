@@ -1,0 +1,1 @@
+"""Revenue multi-agent squad."""

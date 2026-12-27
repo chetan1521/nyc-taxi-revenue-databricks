@@ -1,0 +1,6 @@
+# For running the tests on your own machine (needs Java 17 or 21)
+-r requirements.txt
+pyspark[connect]==4.0.1
+delta-spark==4.0.0
+databricks-sdk
+pytest
