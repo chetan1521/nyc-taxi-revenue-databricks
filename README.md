@@ -55,8 +55,15 @@ Tables, in `workspace.nyc_taxi` unless you change it: `revenue_by_zone_payment` 
 
 ## Results
 
-Measured on local Spark 4.0 and Delta Lake 4.0, using the offline mock model and the full public files. These runs test
-the pipeline and its checks, not a language model, and **don't include a Databricks workspace run yet**.
+**On Databricks Free Edition (serverless), 27 December 2026**
+
+| Test | Result |
+|---|---|
+| January 2024 | 2,964,606 trips, $63,771,490.42 published |
+| 3 data scenarios: no change, renamed column, dollars switching to cents | 3 of 3 handled correctly |
+| 3 deliberately wrong builders | 3 of 3 caught by the verifier |
+
+**On local Spark 4.0 and Delta Lake 4.0**
 
 | Test | Result |
 |---|---|
@@ -64,6 +71,8 @@ the pipeline and its checks, not a language model, and **don't include a Databri
 | January 2025, compared against the January 2024 baseline | 3,475,204 trips, $69,648,640.38 published |
 | 13 data scenarios on the January 2024 file | 13 of 13 handled correctly: 5 published, 8 refused |
 | 10 deliberately wrong builders | 10 of 10 caught by the verifier |
+
+All of these runs used the offline mock model, so they test the pipeline and its checks, not a language model.
 
 Both monthly totals match, to the cent, an earlier DuckDB implementation of the same report.
 
