@@ -72,9 +72,21 @@ Tables, in `workspace.nyc_taxi` unless you change it: `revenue_by_zone_payment` 
 | 13 data scenarios on the January 2024 file | 13 of 13 handled correctly: 5 published, 8 refused |
 | 10 deliberately wrong builders | 10 of 10 caught by the verifier |
 
-All of these runs used the offline mock model, so they test the pipeline and its checks, not a language model.
+Both monthly totals match, to the cent, the earlier DuckDB implementation of the same report.
 
-Both monthly totals match, to the cent, an earlier DuckDB implementation of the same report.
+**With real models on Amazon Bedrock**
+
+The same three-agent design was first built on DuckDB and tested with 10 models, including Claude, GPT, Llama, Mistral,
+Qwen and Amazon Nova. Each model ran 8 cases end to end: two real months and six changed-data scenarios.
+
+| Test | Result |
+|---|---|
+| Wrong numbers published | **0 in 80 runs** |
+| Models that handled all 8 cases correctly | 4 of 10: Amazon Nova Lite, GPT-6 Luna, Claude Haiku 5.5, Claude Sonnet 5.5 |
+| Mistakes by the other 6 models | All were refusals of good data, never a wrong number |
+| Lowest cost with every case correct | $0.00026 per run (Amazon Nova Lite) |
+
+The Spark and Databricks runs above use the built-in mock model, so anyone can repeat them for free and get the same result.
 
 Testing also found a real gap, now fixed: when the tips column was removed and an unrelated tolls column with a similar
 average appeared, the pipeline accepted it as a rename. A renamed column must now have a similar name as well.
